@@ -1,6 +1,19 @@
 #include <iostream>
 using namespace std;
 
+int error(double& a, double& b, char& op){
+
+    cin >> a >> op >> b;
+
+    if (cin.fail())
+    {
+        cout << "Ошибка. Введите три числа." << endl;
+        return 1;
+    }
+
+    return 0;
+}
+
 double calculate(double a, double b, char op) {
     switch (op) {
         case '+':
@@ -29,12 +42,11 @@ int main(){
     char op;
 
     cout << "Уравнение вида: a + b, a - b, a * b, a / b: ";
-    cin >> a >> op >> b;
-
-    if (cin.fail()) {
-        cout << "Ошибка. Введите числа и операцию." << endl;
+    
+    if (error(a, b, op)) {
         return 1;
     }
+
     double done = calculate(a, b, op);
     cout << "Результат: " << done << endl;
     return 0;

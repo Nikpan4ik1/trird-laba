@@ -1,12 +1,27 @@
 #include <iostream>
 using namespace std;
 
+int error(int& a, int& b, int& c){
+
+    cin >> a >> b >> c;
+
+    if (cin.fail())
+    {
+        cout << "Ошибка. Введите три числа." << endl;
+        return 1;
+    }
+
+    return 0;
+}
+
 int maxOfThree(int a, int b, int c) {
-    if (a>b and a>c) {
+    if (a > b && a > c) {
         return a;
-    } else if (b>a && b>c) {
+    } 
+    else if (b > a && b > c) {
         return b;
-    } else if (c>a && c>b) {
+    } 
+    else if (c > a && c > b) {
         return c;
     } 
     else {
@@ -15,15 +30,14 @@ int maxOfThree(int a, int b, int c) {
     }
 }
 
-int main(){
+int main() {
     setlocale(LC_ALL, "ru-RU.UTF-8");
+
     int a, b, c;
 
-    cout << "Введите три числа(через пробел): ";
-    cin >> a >> b >> c;
+    cout << "Введите три числа (через пробел): ";
 
-    if (cin.fail()) {
-        cout << "Ошибка. Введите числа." << endl;
+    if (error(a, b, c)) {
         return 1;
     }
 

@@ -3,6 +3,40 @@
 
 using namespace std;
 
+int error(int& proverka) {
+    cin >> proverka;
+
+    if (cin.fail()) {
+        cout << "Ошибка ввода. Введите целое число." << endl;
+        return 1;
+    }
+    return 0;
+}
+
+int error1 (int& ptoverka,int& proverka1) {
+
+    if (proverka1 <= ptoverka) {
+        cout << "Ошибка ввода. Конец диапазона должен быть больше начала." << endl;
+        return 1;
+    }
+    return 0;
+    
+}
+
+int error2 (int& ptoverka,int& proverka1, int& vvod) {
+
+    if (proverka1 <= ptoverka) {
+        cout << "Ошибка ввода. Конец диапазона должен быть больше начала." << endl;
+        return 1;
+    }
+    
+    if (vvod < ptoverka or vvod > proverka1) {
+        cout << "Ошибка. Число должно быть в диапазоне от" << ptoverka << " до " <<proverka1 <<endl;
+        return 1;
+    }
+    return 0;
+}
+
 int main() {
     setlocale(LC_ALL, "ru-RU.UTF-8");
 
@@ -12,23 +46,17 @@ int main() {
     int nach, kon;
     cout << "Введите начало и конец. "<< endl;
     cout << "Начало: ";
-    cin >> nach;
-    if (cin.fail()) {
-        cout << "Ошибка ввода. Введите целое число." << endl;
+    if (error(nach)) {
         return 1;
     }
-
     cin.ignore(10000,'\n');
 
     cout << "Конец: ";
-    cin >> kon;
-
-    if (cin.fail()) {
-        cout << "Ошибка ввода. Введите целое число." << endl;
+    if (error(kon)) {
         return 1;
     }
-    if ( nach>= kon){
-        cout << "Ошибка ввода. Начало не может быть больше конца. " << endl;
+
+    if (error1(nach, kon)) {
         return 1;
     }
 
@@ -44,16 +72,16 @@ int main() {
     int c = 0; 
     do {
         cout << "Введите число от " << nach << " до " <<kon <<": ";
-        cin >> vvod;
+        if (error(vvod)) {
+            return 1;
+        }
         cin.ignore(10000,'\n');
 
-        if (cin.fail()) {
-            cout << "Ошибка ввода. Введите целое число." << endl;
-        }
-        if (vvod < nach or vvod > kon) {
-            cout << "Ошибка. Число должно быть в диапазоне от" << nach << " до " <<kon <<endl;
-        }
         
+        if (error2(nach, kon, vvod)) {
+            return 1;
+        }
+
         if (c == 0) {
             if (rand_num % 2 == 0) {
                 cout << "Загаданное число четное число." << endl;

@@ -1,6 +1,24 @@
 #include <iostream>
 using namespace std;
 
+int error(int& n){
+
+    cin >> n;
+
+    if (cin.fail())
+    {
+        cout << "Ошибка. Введите число." << endl;
+        return 1;
+    }
+
+    if (n < 0) {
+        cout << "Ошибка. Введите неотрицательное число." << endl;
+        return 1;
+    }
+
+    return 0;
+}
+
 int fibonacci(int n) {
     int a = 0, b = 1, c;
     for (int i = 2; i <= n; i++) {
@@ -17,17 +35,10 @@ int main(){
     int n;
 
     cout << "Введите число n: ";
-    cin >> n;
-
-    if (n < 0) {
-        cout << "Ошибка. Число n должно быть неотрицательным." << endl;
+    
+    if (error(n)) {
         return 1;
     }
-    if (cin.fail()) {
-        cout << "Ошибка ввода. Введите число." << endl;
-        return 1;
-    }
-
 
     cout << "Число Фибоначчи под номером " << n << " равно " << fibonacci(n) << endl;
 
